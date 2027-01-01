@@ -2,6 +2,8 @@
 
 A question-answering assistant for [uv](https://github.com/astral-sh/uv), the Python package manager. It answers from 17 pages of the official documentation and says "I don't know" when the pages do not cover the question. A plain LLM without the documentation is included as the baseline.
 
+Live app: https://uv-docs-assistant.streamlit.app (4-bit model on a shared CPU, so answers can take 15 seconds to a minute)
+
 ## Run it
 
 You need Python 3.12 and uv. The first run downloads the models (about 3.2 GB with a GPU, 1.2 GB without).
