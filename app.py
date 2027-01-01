@@ -1,7 +1,6 @@
 """Web interface: streamlit run app.py"""
 import csv
 import json
-import os
 import threading
 import time
 
@@ -30,8 +29,10 @@ def load_llm():
         return "Qwen2.5-1.5B-Instruct, 16-bit, GPU", lambda m: llm.generate([m])[0]
     # Free hosting has no GPU and little memory, so it runs the 4-bit build of the same model.
     from llama_cpp import Llama
+    # The host reports all its cores but the app only gets about two. More threads than that stall each other.
+    torch.set_num_threads(2)
     # use_mmap=False keeps peak memory near 2.1 GB; mapping the file goes past the host's 2.7 GB limit.
-    llm = Llama.from_pretrained(repo_id=GGUF[0], filename=GGUF[1], n_ctx=8192, n_threads=os.cpu_count(),
+    llm = Llama.from_pretrained(repo_id=GGUF[0], filename=GGUF[1], n_ctx=8192, n_threads=2, n_threads_batch=2,
                                 use_mmap=False, verbose=False)
     return "Qwen2.5-1.5B-Instruct, 4-bit, CPU", lambda m: llm.create_chat_completion(
         m, temperature=0.0, max_tokens=200)["choices"][0]["message"]["content"].strip()

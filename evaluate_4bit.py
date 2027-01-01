@@ -9,7 +9,7 @@ from evaluate import OUT, auto_grade, questions, write_csv
 
 index = Index()
 llm = Llama.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct-GGUF", "qwen2.5-1.5b-instruct-q4_k_m.gguf",
-                            n_ctx=8192, n_threads=2, verbose=False)
+                            n_ctx=8192, n_threads=2, n_threads_batch=2, verbose=False)
 rows = []
 for q in questions("dev"):
     start = time.perf_counter()
