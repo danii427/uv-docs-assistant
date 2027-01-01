@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+# Streamlit Cloud installs this file (CPU). For a local NVIDIA GPU, install a CUDA build of torch first.
+numpy>=2
+streamlit>=1.50
+torch>=2.6
+transformers>=5,<6
+sentence-transformers>=5
+llama-cpp-python>=0.3.38 ; platform_machine == "x86_64" or platform_machine == "AMD64"

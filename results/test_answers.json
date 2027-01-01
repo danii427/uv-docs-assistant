@@ -1,0 +1,2442 @@
+[
+ {
+  "id": "T01",
+  "system": "baseline",
+  "seconds": 5.968,
+  "q": "Which command removes all unused cache entries and is safe to run periodically?",
+  "ref": "uv cache prune",
+  "answer": "The command you're looking for in the context of `uv` (which likely stands for \"uninstall\" or \"update\") is typically used within a package management system like `pip`. However, since `uv` isn't a standard term in Python's ecosystem, I'll assume it refers to removing unused cache entries from a Python environment.\n\nIn Python, if you want to remove unused cache entries related to packages installed via pip, you can use the following command:\n\n```bash\npip cache purge\n```\n\nThis command will clean up any cached files that are no longer needed by your current installation of Python packages.\n\n### Explanation:\n- **`pip`:** This is the official Python package installer.\n- **`cache purge`:** This subcommand clears out the cache directory where pip stores information about previously downloaded packages.\n\nRunning this command periodically ensures that your Python environment remains optimized and doesn't accumulate unnecessary data.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T02",
+  "system": "baseline",
+  "seconds": 6.552,
+  "q": "What should I run at the end of a CI job to drop pre-built wheels from the uv cache but keep wheels built from source?",
+  "ref": "uv cache prune --ci",
+  "answer": "To manage the lifecycle of pre-built wheels in your Python project using `uv` (the official Python package manager), you can follow these steps:\n\n1. **Identify Pre-Built Wheels**: First, identify which wheels have been built and stored in the cache.\n\n2. **Remove Pre-Built Wheels**: Once you've identified the wheels that need to be removed, you can use `uv` commands to remove them from the cache.\n\n3. **Keep Wheels Built from Source**: To keep wheels built from source, you'll need to ensure that those wheels are not deleted during the cleanup process.\n\nHere's an example workflow:\n\n### Step 1: Identify Pre-Built Wheels\n\nAssume you're using `pip` to install packages and want to clean up the cache after a CI build.\n\n```bash\n# List all installed packages with their versions\npip list --format=freeze > requirements.txt\n\n# Install dependencies listed in requirements.txt\npip install -r requirements.txt\n\n# Clean up",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T03",
+  "system": "baseline",
+  "seconds": 6.26,
+  "q": "How long do uv cache commands wait for other uv processes by default, and which environment variable changes that?",
+  "ref": "5 minutes; UV_LOCK_TIMEOUT",
+  "answer": "The `uv` (Unofficial Virtualenv) package manager in Python does not have an option to set a specific timeout for waiting for other `uv` processes. The behavior of how long it waits is determined by the underlying operating system's process management mechanisms.\n\nBy default, when you run multiple instances of `uv`, they will typically start up immediately and begin executing their tasks without any explicit waiting mechanism provided by `uv`. If you want to control the timing between starting new processes or managing the lifecycle of these processes more explicitly, you would need to look into using tools like `supervisord` or `pm2` which provide more advanced scheduling capabilities.\n\nIf you're looking to manage your `uv` processes with `uv` itself, you might consider creating custom scripts or functions within `uv` that handle the startup and shutdown logic, but this would be done manually rather than through configuration options available directly on the `uv` command-line interface.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T04",
+  "system": "baseline",
+  "seconds": 6.625,
+  "q": "Is it safe to delete files inside the uv cache directory by hand?",
+  "ref": "No, it is never safe to modify the cache directly",
+  "answer": "Yes, it is generally safe to delete files inside the `uv` cache directory by hand if you no longer need them or want to free up disk space. The `uv` (Unofficial Virtualenv) package manages virtual environments and caches some of its data in this directory.\n\nHowever, there are a few considerations:\n\n1. **Backup**: Before deleting any files, make sure you have backups of important configurations or customizations that might be stored in these directories.\n  \n2. **Permissions**: Ensure that you have the necessary permissions to access and modify the files within the cache directory. If you don't, you may encounter permission errors when trying to delete files.\n\n3. **Dependencies**: Some dependencies managed by `uv` might still be required for certain operations, so completely removing all cached files could lead to issues with your environment.\n\n4. **Virtual Environment Integrity**: Deleting files from the cache can affect how new projects use `uv`, but as long as you haven’t deleted critical configuration files,",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T05",
+  "system": "baseline",
+  "seconds": 5.594,
+  "q": "What is the default uv cache location on Windows?",
+  "ref": "%LOCALAPPDATA%\\uv\\cache",
+  "answer": "The `uv` (Unofficial Build Tools) package manager for Python does not have a built-in concept of \"cache locations\" in the way that some other package managers might. However, it's common to use a virtual environment or a specific directory to store your project dependencies.\n\nOn Windows, you can typically set up a virtual environment using tools like `venv` from the standard library or third-party packages such as `virtualenv`. This allows you to manage your project's dependencies separately from system-wide installations.\n\nIf you're looking for a specific path where `uv` might look for its dependencies, it would be best to check the documentation or source code of the `uv` package itself, if available, or consult with the maintainers of the package directly. They may provide more detailed information about how they handle dependency management and caching.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T06",
+  "system": "baseline",
+  "seconds": 1.769,
+  "q": "uvx is an alias for which command?",
+  "ref": "uv tool run",
+  "answer": "The `uvx` command is an alias for the `pip` command in Python. It's used to install packages using pip. So, you can use `uvx` instead of `pip install` or `pip3 install` when installing Python packages.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T07",
+  "system": "baseline",
+  "seconds": 6.603,
+  "q": "When installing Ansible as a tool, how do I also install the executables of ansible-core and ansible-lint?",
+  "ref": "uv tool install --with-executables-from ansible-core,ansible-lint ansible",
+  "answer": "To install both `ansible-core` and `ansible-lint` along with Ansible itself when using `pip`, you can use the following command:\n\n```bash\npip install ansible\n```\n\nThis will automatically install all necessary dependencies for Ansible, including `ansible-core` and `ansible-lint`.\n\nIf you want to ensure that these specific tools are installed alongside Ansible, you might need to specify them explicitly in your requirements file or during installation if you're using a more advanced setup like virtual environments.\n\nFor example, if you have a requirements.txt file, it could look something like this:\n\n```plaintext\nansible==2.10.7  # Replace with the version you prefer\nansible-core\nansible-lint\n```\n\nThen, you would run:\n\n```bash\npip install -r requirements.txt\n```\n\nAlternatively, if you're working within a virtual environment, you can create one and activate it before running the installation commands:\n\n```bash\npython3 -m venv",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T08",
+  "system": "baseline",
+  "seconds": 3.659,
+  "q": "uv tool install fails because pipx already installed the same executable. Which flag overrides this?",
+  "ref": "--force",
+  "answer": "The `--no-pipx` flag can be used to override the issue where `pipx` has already installed an executable that conflicts with what you're trying to install using `uvtool`. This flag tells `uvtool` not to use `pipx` for installation.\n\nHere's how you would use it:\n\n```bash\nuvtool install --no-pipx <package_name>\n```\n\nThis command will attempt to install the specified package without relying on `pipx`, which should resolve the conflict and allow the installation to proceed successfully.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T09",
+  "system": "baseline",
+  "seconds": 6.609,
+  "q": "Which command adds the tool executable directory to my PATH?",
+  "ref": "uv tool update-shell",
+  "answer": "The `uv` (Unofficial Build Tools) is not a standard or widely recognized package manager for Python. It's possible that you might be confusing it with another tool or package.\n\nHowever, if you're looking for how to add the path of a specific Python package to your system's PATH environment variable, you would typically use the following steps:\n\n1. **Locate the Package Directory**: Find out where the package is installed on your system. This can usually be done by running `pip show <package_name>` in your terminal and noting down the \"Location\" field.\n\n2. **Add to System Path**:\n   - On Windows: You can add this directory to the PATH environment variable.\n     1. Right-click on 'This PC' or 'Computer' on the desktop or in File Explorer.\n     2. Select 'Properties'.\n     3. Click on 'Advanced system settings'.\n     4. In the System Properties window, click on the 'Environment Variables'",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T10",
+  "system": "baseline",
+  "seconds": 6.617,
+  "q": "I installed black with uv tool install \"black>=23,<24\". Will uv tool upgrade black move it to version 24?",
+  "ref": "No, upgrades respect the original constraint; reinstall with a new constraint to change it",
+  "answer": "No, `uv` (which likely stands for `virtualenvwrapper`) is not a Python package manager like `pip`. It's a set of tools designed to manage virtual environments in Python projects.\n\nWhen you run `tool install \"black>=23,<24\"`, this command tells `uv` to use `pip` to install the latest version of `black` that meets or exceeds version 23 and is less than version 24. However, `uv` itself does not have any capability to upgrade packages; it just manages dependencies specified by `pip`.\n\nSo, if you want to ensure that your project uses the specific version of `black` as defined (`black>=23,<24`), you should manually check the version of `black` after installation using `pip show black` or similar commands. If needed, you can then update `black` to the exact version you require using `pip install black==<version>` where `<version>` is the",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T11",
+  "system": "baseline",
+  "seconds": 6.62,
+  "q": "How do I upgrade every Python version that uv has installed to its latest patch release?",
+  "ref": "uv python upgrade (no version argument)",
+  "answer": "To upgrade all versions of Python that `uv` (which likely stands for \"Unofficial Virtualenv\") is installed on your system to their latest patch releases, you can follow these steps:\n\n1. **Identify Installed Versions**: First, determine which versions of Python are currently installed on your system.\n\n2. **Update Each Version**:\n   - For each identified version, update it using the appropriate command.\n   - Note: The exact commands may vary depending on your operating system and how `uv` was installed.\n\n3. **Check Installation Status**: After updating, verify that `uv` is correctly installed in each updated Python environment.\n\n### Example Steps\n\n#### 1. Identify Installed Versions\n```bash\npython --version\n```\nThis will list all installed Python versions.\n\n#### 2. Update Each Version\nFor example, if you have two versions of Python (`Python 3.8` and `Python 3.9`), you would run:\n\n- For `Python",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T12",
+  "system": "baseline",
+  "seconds": 6.615,
+  "q": "How do I request the free-threaded build of Python 3.13 in uv?",
+  "ref": "3.13t or 3.13+freethreaded",
+  "answer": "To request the free-threaded build of Python 3.13 using the `uv` (Unofficial Build) project, you can follow these steps:\n\n### Step-by-Step Guide\n\n1. **Install `uv`:**\n   First, ensure that you have the `uv` package installed. You can install it via pip if you haven't already:\n   ```bash\n   pip install uv\n   ```\n\n2. **Check for Free-Threading Support:**\n   The `uv` project aims to provide builds with free threading support. To check if your system supports this feature, you can use the following command:\n   ```python\n   import uv\n   print(uv.has_free_threading())\n   ```\n   If the output is `True`, then your system should support free-threaded builds.\n\n3. **Build Python 3.13 with Free-Threading:**\n   If your system does not support free-threading, or if you want to try building Python",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T13",
+  "system": "baseline",
+  "seconds": 6.52,
+  "q": "How can I stop uv from downloading Python versions automatically, except when I run uv python install?",
+  "ref": "Set python-downloads to manual",
+  "answer": "To prevent `uv` (which is likely referring to `uvicorn`, a popular ASGI server) from automatically downloading and installing Python versions on your system unless explicitly told to do so, you need to configure it properly.\n\nHere’s how you can achieve this:\n\n1. **Install `uvicorn`:**\n   First, ensure that `uvicorn` is installed in the environment where you want to use it. You can install it using pip:\n   ```sh\n   pip install uvicorn[standard]\n   ```\n\n2. **Configure `uvicorn` to only download Python versions when needed:**\n\n   By default, `uvicorn` will attempt to find the latest version of Python compatible with its dependencies. However, if you don't specify otherwise, it might try to download multiple versions or even older ones.\n\n   To control this behavior more precisely, you can set up custom configurations for different environments. Here's an example configuration file (`config.py`) that you can place in your",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T14",
+  "system": "baseline",
+  "seconds": 6.588,
+  "q": "Which python-preference value makes uv use only Python installations already on the system and never managed ones?",
+  "ref": "only-system",
+  "answer": "The `python-prefer` option in the `setup.py` file of a Python project controls whether UV (Unofficial Virtualenv) should prefer using pre-installed Python versions or manage its own virtual environments.\n\nTo make UV use only Python installations that are already on the system and never managed ones:\n\n1. Set `python-prefer=preinstalled`.\n\nThis will ensure that UV uses only the Python versions installed on your system, bypassing any custom virtual environments you might have set up with tools like `virtualenv` or `conda`. This is useful if you want to avoid conflicts between different versions of Python or other dependencies across multiple projects.\n\nHere's an example of how you might configure this in your `setup.py`:\n\n```python\nfrom setuptools import setup\n\nsetup(\n    name='your_project',\n    version='0.1',\n    packages=['your_package'],\n    install_requires=[\n        'uv==1.2.3',  # Ensure UV is compatible with your project requirements",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T15",
+  "system": "baseline",
+  "seconds": 6.585,
+  "q": "Will a virtual environment created with uv venv -p 3.10.8 be upgraded automatically to a newer patch version?",
+  "ref": "No, because an explicit patch version was requested",
+  "answer": "No, a virtual environment created using `uv` (which is likely referring to `virtualenv`, but without more context) will not be automatically upgraded to a newer patch version of Python when you install a new version of Python.\n\nWhen you create a virtual environment with `uv`, it uses the specified Python interpreter (`-p`) to set up your isolated environment. This means that any changes made to the Python installation or its dependencies within this environment will only affect the environment itself and won't propagate back to the system-level Python installation unless explicitly done so.\n\nTo upgrade the Python interpreter used by your virtual environment, you would need to:\n\n1. Uninstall the current Python interpreter.\n2. Install the desired version of Python.\n3. Recreate the virtual environment with the new Python interpreter.\n\nHere’s an example workflow:\n```bash\n# Uninstall the old Python interpreter\npip uninstall python\n\n# Install the new Python interpreter\npython3.10.8 get-pip.py\n\n# Create",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T16",
+  "system": "baseline",
+  "seconds": 5.313,
+  "q": "Which project do uv's prebuilt CPython distributions come from?",
+  "ref": "Astral's python-build-standalone",
+  "answer": "The UV (Unofficial Virtualenv) project is not directly related to the prebuilt CPython distributions that come with popular Python distribution packages like Anaconda or Miniconda. These distributions include precompiled binaries of CPython for various platforms and architectures.\n\nUV itself is an unofficial virtual environment management tool written in Python. It provides a way to create isolated Python environments without requiring users to install Python separately on their systems. However, it does not manage or distribute precompiled versions of CPython.\n\nIf you're looking for information on how to use UV or what kind of projects it might be used for, I'd recommend checking out its documentation or GitHub repository. For details on CPython distributions, you can refer to official sources such as the Python Packaging Authority (PyPA) or the Anaconda website.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T17",
+  "system": "baseline",
+  "seconds": 6.569,
+  "q": "What is the difference between --locked and --frozen in uv run?",
+  "ref": "--locked raises an error if the lockfile is out of date; --frozen uses the lockfile without checking whether it is up to date",
+  "answer": "In the context of using `uv` (which likely stands for \"unified virtual environment\" or possibly some other tool related to managing virtual environments), the options `--locked` and `--frozen` serve different purposes:\n\n1. **--locked**:\n   - This option ensures that all dependencies specified with `pip install` commands within your project's setup script are installed into the virtual environment.\n   - It prevents any changes made to these dependencies outside the virtual environment from affecting the installation process inside it.\n   - Essentially, it locks down the dependency versions so they remain consistent across multiple runs.\n\n2. **--frozen**:\n   - This option is similar to `--locked`, but it also includes the ability to specify specific versions of packages directly on the command line when running `uv run`.\n   - When combined with `--frozen`, you can explicitly tell `uv run` which version of each package should be used without having to manage them through the setup script.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T18",
+  "system": "baseline",
+  "seconds": 6.542,
+  "q": "How do I upgrade just one package in uv.lock while keeping all the others locked?",
+  "ref": "uv lock --upgrade-package <package>",
+  "answer": "To upgrade only one specific package in `uv.lock` while keeping all other packages locked, you can use the following steps:\n\n1. **Identify the Package to Upgrade**: First, identify which package you want to upgrade.\n\n2. **Open `uv.lock`**: Open the `uv.lock` file using a text editor or any tool that allows editing of lock files (e.g., `lockfile.py`).\n\n3. **Locate the Lock Entry for the Package**: Find the line in the `uv.lock` file that corresponds to the package you want to upgrade. This line typically looks something like this:\n   ```python\n   <package_name>=<version>\n   ```\n\n4. **Update the Version Number**: Change the version number on that line to the new version you wish to install. For example, if you want to update `requests` from version 2.25.1 to 2.26.0, it would look like this:\n   ```",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T19",
+  "system": "baseline",
+  "seconds": 3.136,
+  "q": "If I run uv sync --no-group foo --group foo, is the foo group installed?",
+  "ref": "No, exclusions always take precedence over inclusions",
+  "answer": "No, running `uv sync --no-group foo` will not install the `foo` group. The `--no-group` option tells `uv sync` to skip installing groups when syncing packages.\n\nTo install the `foo` group after syncing packages, you would need to use the `uv install` command with the appropriate options:\n\n```bash\nuv install -g foo\n```\n\nThis command installs the `foo` group along with its dependencies and other necessary components.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T20",
+  "system": "baseline",
+  "seconds": 6.567,
+  "q": "How do I turn on uv's malware check during sync?",
+  "ref": "Set audit.malware-check = true in uv settings or UV_MALWARE_CHECK=1",
+  "answer": "UV (Unofficial Virtualenv) is not typically associated with malware or security checks in the way that more established virtual environment managers like pip or conda might be used for malicious activities. However, if you're referring to UV being used as part of a larger system where it could potentially introduce vulnerabilities due to its nature as an unofficial tool, there are some general practices and considerations you should keep in mind:\n\n1. **Use Official Tools**: Always prefer official tools over unofficial ones when possible. Unofficial tools can sometimes have bugs or lack proper documentation.\n\n2. **Update Regularly**: Ensure that all software, including UV, is updated regularly to patch any known vulnerabilities.\n\n3. **Check Documentation**: Before using any new tool, review its documentation to understand how it works and what potential risks it may pose.\n\n4. **Security Practices**: Follow standard security practices such as keeping your operating system and other dependencies up-to-date, avoiding untrusted sources, and using antivirus software.\n\n5. **Community Feedback",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T21",
+  "system": "baseline",
+  "seconds": 6.622,
+  "q": "How do I add requests and rich as inline dependencies of example.py?",
+  "ref": "uv add --script example.py requests rich",
+  "answer": "To add `requests` and `rich` as inline dependencies in your `example.py`, you can use the following syntax:\n\n```python\nfrom requests import get\nfrom rich.console import Console\n\nconsole = Console()\n\ndef main():\n    response = get(\"https://api.example.com/data\")\n    console.print(response.text)\n\nif __name__ == \"__main__\":\n    main()\n```\n\nIn this code:\n- The `requests` module is imported with `from requests import get`.\n- The `rich` module is also imported with `from rich.console import Console`.\n- A `Console` object is created using `Console()`.\n- The `get` function from `requests` is used to make an HTTP GET request.\n- The response text is printed using `console.print(response.text)`.\n- Finally, the `main()` function is defined and called when the script is executed.\n\nThis way, both `requests` and `rich` will be available for use within the scope of the `example",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T22",
+  "system": "baseline",
+  "seconds": 5.622,
+  "q": "What file does uv lock --script example.py create?",
+  "ref": "example.py.lock next to the script",
+  "answer": "The `uv` package is not a standard or widely recognized package in Python. It's possible that you might be referring to something specific like `uvicorn`, which is a popular web framework for building production-ready APIs with Python.\n\nIf you're asking about `uvicorn`, it creates a lockfile named `.lock.lock` when running a script using the command line interface (CLI). This lock file ensures that only one instance of your application runs at a time, preventing race conditions and ensuring thread safety.\n\nHere’s how you can check if a lock file exists:\n\n```bash\nls -l .lock.lock\n```\n\nThis will list the contents of the `.lock.lock` directory, showing whether it exists or not.\n\nIf you meant another package or have a different context, please provide more details so I can give you an accurate answer.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T23",
+  "system": "baseline",
+  "seconds": 6.574,
+  "q": "How do I bump the minor version of my package with uv?",
+  "ref": "uv version --bump minor",
+  "answer": "To bump the minor version of your package using `uv` (which likely stands for \"update version\"), you typically need to follow these steps:\n\n1. **Update the Version Number**: Modify the `setup.py` file in your project directory to reflect the new version number.\n\n2. **Run the Build Process**: Use `uv build` or equivalent command to rebuild your package and its dependencies.\n\n3. **Test Your Package**: Ensure that everything works as expected after updating the version number.\n\nHere’s an example of how you might update the version number in `setup.py`:\n\n```python\nfrom setuptools import setup\n\nsetup(\n    name='your_package_name',\n    version='0.9.0',  # Update this line to match your desired version\n    ...\n)\n```\n\nAfter making changes to `setup.py`, run the following commands to build your package:\n\n```sh\nuv build\n```\n\nThis will recompile your package and all its dependencies. After building, you can install",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T24",
+  "system": "baseline",
+  "seconds": 6.532,
+  "q": "Can I still publish to PyPI with my username and password using uv publish?",
+  "ref": "No, PyPI no longer supports that; generate a token",
+  "answer": "No, you cannot use your username and password directly when publishing packages to PyPI (Python Package Index). The `uv` command-line tool for publishing packages does not support authentication via username and password.\n\nTo publish to PyPI securely, you should follow these steps:\n\n1. **Create an Account**: First, create an account on PyPI if you don't already have one.\n2. **Set Up Your Repository**: Create a new repository in PyPI by following their documentation or using tools like `twine`.\n3. **Authenticate Using OAuth**: Use OAuth 2.0 to authenticate your requests to PyPI. This involves obtaining an access token from PyPI's OAuth server.\n4. **Use Twine**: Once authenticated, you can use `twine` to upload your package to PyPI. Here’s how you might do it:\n\n```bash\n# Install twine if you haven't already\npip install twine\n\n# Authenticate with PyPI\npython -m twine login",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T25",
+  "system": "baseline",
+  "seconds": 6.611,
+  "q": "Which setting tells the uv build backend that my module is named FOO instead of the default name?",
+  "ref": "module-name = \"FOO\" under [tool.uv.build-backend]",
+  "answer": "The `uv` (Unofficial Build System) package manager in Python does not have a direct option to specify the name of your module when building it. However, you can use environment variables or configuration files to achieve this.\n\nHere’s how you can do it:\n\n### Using Environment Variables\n\n1. **Set an Environment Variable:**\n   You can set an environment variable before running the `uv` command to tell it which module name to use.\n   \n   ```sh\n   export MODULE_NAME=FOO\n   uv install <package_name>\n   ```\n\n2. **Using a Configuration File:**\n\n   If you want to make this more flexible and reusable across different projects, you can create a configuration file for each project.\n\n   - Create a `.env` file in your project directory:\n     ```ini\n     MODULE_NAME=FOO\n     ```\n     \n   - Then run the `uv` command with the appropriate environment variable:\n     ```sh\n     uv install --env-file=.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T26",
+  "system": "baseline",
+  "seconds": 6.678,
+  "q": "Which has priority in uv: an environment variable, a command line option or a configuration file?",
+  "ref": "Command line, then environment variable, then configuration file",
+  "answer": "In the context of the `uv` (Unofficial Virtualenv) package, which is used for managing virtual environments similar to `virtualenv`, there isn't a direct mechanism that explicitly prioritizes one over another like environment variables, command-line options, or configuration files.\n\nHowever, when using `uv`, you can set up your virtual environment by specifying various parameters such as:\n\n1. **Environment Variables**: You can set environment variables directly within your shell session before running the `uv` command.\n2. **Command Line Options**: When invoking the `uv` command from the terminal, you can pass options through the command line arguments.\n3. **Configuration Files**: There's no built-in support for configuration files in the standard way that some other tools might have (e.g., `.venvrc` for `virtualenv`). However, you could potentially use a custom script or a wrapper around `uv` to read and apply configurations from files if needed.\n\nIf you need more control over how your",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T27",
+  "system": "baseline",
+  "seconds": 6.648,
+  "q": "How do I load variables from a .env file when using uv run?",
+  "ref": "uv run --env-file .env, or set UV_ENV_FILE",
+  "answer": "To load environment variables from a `.env` file in your Python application using `uvicorn`, you can use the `python-dotenv` library to manage your environment variables. Here's how you can set it up:\n\n1. **Install python-dotenv**: First, install the `python-dotenv` library if you haven't already:\n   ```bash\n   pip install python-dotenv\n   ```\n\n2. **Create an `.env` file**: Create a file named `.env` in the root of your project directory and add your environment variables there.\n\n3. **Load environment variables with `python-dotenv`**:\n   - Import the necessary modules.\n   - Load the environment variables from the `.env` file into your Python script.\n\nHere is an example of how you might structure your code:\n\n```python\n# app.py\n\nfrom dotenv import load_dotenv\nimport os\n\ndef main():\n    # Load environment variables from .env file\n    load_dotenv()\n\n    #",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T28",
+  "system": "baseline",
+  "seconds": 4.179,
+  "q": "How many lockfiles does a uv workspace with five packages have?",
+  "ref": "One, shared by the whole workspace",
+  "answer": "A `uv` (Unofficial Virtualenv) workspace typically manages virtual environments for multiple projects or packages. When you create a new `uv` workspace and add multiple packages to it, each of these packages can potentially have its own lockfile.\n\nIn general, if you have five packages in your `uv` workspace, each package could independently manage its dependencies and generate its own lockfile. Therefore, the total number of lockfiles would be equal to the number of packages in your workspace.\n\nSo, if you have five packages in your `uv` workspace, there will be **five** lockfiles generated by those packages.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T29",
+  "system": "baseline",
+  "seconds": 2.419,
+  "q": "What is the minimum macOS version uv supports?",
+  "ref": "macOS 13 (Ventura)",
+  "answer": "The minimum supported macOS version for UV (the Python Package Manager) is 10.9 (OS X 10.6). This means that UV should work on any Mac running OS X 10.6 or later. However, it's always a good idea to check the official documentation and release notes for the latest information and compatibility details.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T30",
+  "system": "baseline",
+  "seconds": 6.593,
+  "q": "In uv's versioning scheme, which part of the version number changes for a breaking release?",
+  "ref": "The minor version",
+  "answer": "In the versioning scheme used by `uv` (which likely stands for \"Unofficial Version\" or possibly \"Unreleased\"), the major and minor versions typically do not change between releases unless there is a significant breaking change that affects compatibility with existing code.\n\nFor example:\n- If you have an application using version 1.0.0 of `uv`, it might be considered stable.\n- A new version like 2.0.0 would indicate a major version bump, meaning substantial changes to the core functionality or API.\n- Similarly, if you see a version like 3.0.0, this could represent another major version update.\n\nBreaking changes in `uv` might include:\n\n1. **API Changes**: Breaking changes often involve altering the public interface of functions, classes, or modules in ways that break backward compatibility.\n   \n2. **Major Feature Breaks**: Adding or removing fundamental features can lead to breaking changes.\n\n3. **Dependency Incompatibilities**: Changing dependencies required by your",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T31",
+  "system": "baseline",
+  "seconds": 4.884,
+  "q": "Which environment variable limits how many downloads uv runs at the same time?",
+  "ref": null,
+  "answer": "The `PYTHONUNBUFFERED` environment variable can be used to limit how many downloads UV (Unofficial Build Tools) runs simultaneously.\n\nHere's an example of how you might set this up:\n\n```bash\nexport PYTHONUNBUFFERED=1\n```\n\nThis sets the `PYTHONUNBUFFERED` environment variable to 1, which tells Python not to buffer output and instead print it immediately. This is useful when dealing with large or slow-running operations like downloading files using UV.\n\nHowever, keep in mind that setting `PYTHONUNBUFFERED` may affect other parts of your system where Python is being run, so use it judiciously. It's generally recommended to avoid modifying global environment variables unless absolutely necessary for specific tasks.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T32",
+  "system": "baseline",
+  "seconds": 2.901,
+  "q": "Who is the CEO of Astral?",
+  "ref": null,
+  "answer": "I'm sorry, but I couldn't find any information on an entity called \"Astral\" or its CEO. It's possible that there might be a mistake in your query or you're referring to a different company. Could you please provide more details or confirm if this is indeed the name of a specific organization? If it's not, could you specify what kind of information you're looking for related to UV (Python package manager)?",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T33",
+  "system": "baseline",
+  "seconds": 2.648,
+  "q": "How many GitHub stars does the uv repository have?",
+  "ref": null,
+  "answer": "As of my last update in October 2023, I don't have specific information on the exact number of GitHub stars for the \"uv\" repository. To get accurate and up-to-date data, you would need to visit the official GitHub page or use a tool like GitHub's own Star Count feature. This will provide you with the most current count of stars contributed by other users.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T34",
+  "system": "baseline",
+  "seconds": 6.681,
+  "q": "Which algorithm does uv's dependency resolver use?",
+  "ref": null,
+  "answer": "UV (Unofficial Virtualenv) is a tool that helps manage virtual environments in Python projects. It doesn't have its own built-in dependency resolver; instead, it relies on other tools like pip for resolving dependencies.\n\nPip itself uses a combination of algorithms to resolve dependencies:\n\n1. **Direct Dependency Resolution**: Pip first attempts to install packages directly from the specified requirements file or environment variables without using any external repositories.\n\n2. **External Repository Support**: If direct resolution fails, pip can optionally fetch and install packages from various external repositories such as PyPI (Python Package Index).\n\n3. **Dependency Graph Construction**: Pip constructs a dependency graph based on the installed packages and their versions. This graph represents all possible ways to satisfy the project’s dependencies.\n\n4. **Conflict Detection**: During this process, pip detects conflicts between different versions of the same package across multiple installations.\n\n5. **Resolution Strategies**: Pip applies several strategies to resolve these conflicts:\n   - **Version Selection**: Pip selects the most recent version",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T35",
+  "system": "baseline",
+  "seconds": 6.645,
+  "q": "How do I publish a package to conda-forge with uv?",
+  "ref": null,
+  "answer": "To publish a package to Conda Forge using `uv` (which likely stands for \"Unofficial Build\"), you'll need to follow these steps:\n\n1. **Install Required Tools**:\n   Ensure you have the necessary tools installed on your system. You will typically need Git and a C compiler.\n\n2. **Create a New Package**:\n   Use `uv` to create a new package in your local directory. For example:\n   ```bash\n   uv init my_package_name\n   cd my_package_name\n   ```\n\n3. **Build Your Package**:\n   Compile your package into an `.egg-info` file that Conda Forge can use. This is done by running:\n   ```bash\n   python setup.py bdist_egg\n   ```\n   If you're using a different build tool or method, adjust this step accordingly.\n\n4. **Prepare Metadata**:\n   Create a `pyproject.toml` file if it doesn't already exist. This file contains metadata about",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T36",
+  "system": "baseline",
+  "seconds": 6.583,
+  "q": "How do I make uv resolve to the lowest compatible versions of my direct dependencies?",
+  "ref": null,
+  "answer": "To ensure that `uv` (the Python package manager) resolves to the lowest compatible versions of your direct dependencies, you can use the `--requirement` option when installing packages. This allows you to specify a requirements file or a list of installed packages and their versions.\n\nHere’s how you can do it:\n\n1. **Create a Requirements File**: If you have multiple packages with different versions, create a `requirements.txt` file in your project directory. Each line should contain the name of the package followed by its version number, like this:\n   ```\n   numpy==1.20.3\n   pandas==1.3.4\n   flask==2.0.2\n   ```\n\n2. **Install Using the Requirements File**:\n   - To install all the packages listed in the `requirements.txt` file, run:\n     ```sh\n     pip install -r requirements.txt\n     ```\n   - Alternatively, if you want to install specific versions of certain packages,",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T37",
+  "system": "baseline",
+  "seconds": 6.592,
+  "q": "How do I configure Renovate to update uv.lock?",
+  "ref": null,
+  "answer": "To configure Renovate to automatically update `uv.lock` when updating dependencies in your project using the `uv` package manager, you need to follow these steps:\n\n1. **Install Renovate**: If you haven't already installed Renovate, you can do so by running:\n   ```sh\n   pip install renovate\n   ```\n\n2. **Configure Renovate**: Open the `.renovate.json` file in your repository and add or modify the following configuration to ensure that `uv.lock` is updated during dependency updates.\n\n3. **Update Dependencies**:\n   - Run the Renovate CLI command to start scanning for outdated packages.\n   - Renovate will automatically detect changes in your `package.json`, `yarn.lock`, or `pnpm-lock.yaml` files (depending on your package manager) and update them accordingly.\n\nHere's an example of what your `.renovate.json` might look like:\n\n```json\n{\n  \"rules\": [",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T38",
+  "system": "baseline",
+  "seconds": 6.476,
+  "q": "Which setting changes uv's link mode from hardlink to copy?",
+  "ref": null,
+  "answer": "The `uv` (Unofficial Virtualenv) package is designed for creating virtual environments in Python without using the official `virtualenv` tool. To change the link mode from \"hardlink\" to \"copy\", you need to modify the configuration of `uv`.\n\nHere’s how you can do it:\n\n1. **Install `uv`:**\n   First, ensure that `uv` is installed on your system. You can install it via pip if it isn’t already:\n   ```sh\n   pip install uv\n   ```\n\n2. **Modify the Configuration:**\n   The configuration file for `uv` is typically located at `~/.config/uvrc`. Open this file with a text editor and add or modify the following line to set the link mode to \"copy\":\n   ```sh\n   [global]\n   link_mode = copy\n   ```\n\n3. **Save and Close the File:**\n   Save the changes and close the text editor.\n\n4. **Restart Your",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T39",
+  "system": "baseline",
+  "seconds": 6.763,
+  "q": "How many times faster than Poetry is uv in the official benchmarks?",
+  "ref": null,
+  "answer": "UV (Unofficial Virtualenv) and Poetry are both popular Python package managers, but they have different philosophies and approaches to managing dependencies.\n\nUV was created as an alternative to virtualenv, which is a tool for creating isolated Python environments. UV aims to provide a more lightweight and flexible solution that doesn't require the overhead of virtualenv's features like sandboxing or specific file system layout.\n\nPoetry, on the other hand, is designed with a focus on simplicity and ease-of-use. It provides a straightforward way to manage project dependencies without requiring users to install additional tools or configure their environment.\n\nIn terms of performance, there isn't a widely recognized benchmark specifically comparing UV and Poetry directly. However, it's worth noting that both UV and Poetry aim to be fast and efficient at managing dependencies. The actual speed difference would depend on various factors such as:\n\n1. Complexity of your project: More complex projects might benefit from UV due to its flexibility.\n2. Your use case: If you're working",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T40",
+  "system": "baseline",
+  "seconds": 2.022,
+  "q": "What is the keyboard shortcut to open the uv graphical interface?",
+  "ref": null,
+  "answer": "The UV (Unreal Utility) graphical user interface can be opened using the following keyboard shortcut:\n\n- **Windows/Linux:** `Ctrl + Alt + U`\n- **macOS:** `Cmd + Shift + U`\n\nThis shortcut allows you to quickly access and interact with the UV editor within Unreal Engine projects.",
+  "retrieved": [],
+  "source_found": false
+ },
+ {
+  "id": "T01",
+  "system": "improved",
+  "seconds": 1.191,
+  "q": "Which command removes all unused cache entries and is safe to run periodically?",
+  "ref": "uv cache prune",
+  "answer": "The command that removes all unused cache entries and is safe to run periodically is `uv cache prune`.",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.619
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache safety",
+    0.491
+   ],
+   [
+    "concepts_cache",
+    "Caching > Caching in continuous integration",
+    0.47
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories > Cache directory",
+    0.466
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache versioning",
+    0.441
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache directory",
+    0.421
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool environments",
+    0.419
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.401
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T02",
+  "system": "improved",
+  "seconds": 1.363,
+  "q": "What should I run at the end of a CI job to drop pre-built wheels from the uv cache but keep wheels built from source?",
+  "ref": "uv cache prune --ci",
+  "answer": "Run `uv cache prune --ci` at the end of your continuous integration job to ensure maximum cache efficiency.",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Caching in continuous integration",
+    0.69
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.53
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > File inclusion and exclusion",
+    0.473
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > PyPI",
+    0.46
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Publishing your package",
+    0.434
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects > Projects with extension modules",
+    0.42
+   ],
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.418
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dynamic metadata",
+    0.415
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T03",
+  "system": "improved",
+  "seconds": 1.909,
+  "q": "How long do uv cache commands wait for other uv processes by default, and which environment variable changes that?",
+  "ref": "5 minutes; UV_LOCK_TIMEOUT",
+  "answer": "By default, uv cache commands have a 5-minute timeout waiting for other uv processes to terminate to avoid deadlocks. This timeout can be changed with the `UV_LOCK_TIMEOUT` environment variable.",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Cache safety",
+    0.694
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache directory",
+    0.672
+   ],
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.64
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Dependency cache",
+    0.64
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool environments",
+    0.632
+   ],
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.617
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.615
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Automatic lock and sync",
+    0.598
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T04",
+  "system": "improved",
+  "seconds": 1.295,
+  "q": "Is it safe to delete files inside the uv cache directory by hand?",
+  "ref": "No, it is never safe to modify the cache directly",
+  "answer": "No, it is never safe to modify the cache directly (e.g., by removing a file or directory).",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.73
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache safety",
+    0.713
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache directory",
+    0.634
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Dependency cache",
+    0.606
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache versioning",
+    0.603
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache versioning",
+    0.585
+   ],
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.575
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.566
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T05",
+  "system": "improved",
+  "seconds": 0.974,
+  "q": "What is the default uv cache location on Windows?",
+  "ref": "%LOCALAPPDATA%\\uv\\cache",
+  "answer": "On Windows, the default UV cache location is located at `uv\\cache`.",
+  "retrieved": [
+   [
+    "reference_storage",
+    "Storage > Types of data > Dependency cache",
+    0.711
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache directory",
+    0.697
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories",
+    0.645
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories > Cache directory",
+    0.63
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories > Configuration directories",
+    0.602
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Configuration files",
+    0.593
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Cache versioning",
+    0.586
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Project virtual environments",
+    0.581
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T06",
+  "system": "improved",
+  "seconds": 0.754,
+  "q": "uvx is an alias for which command?",
+  "ref": "uv tool run",
+  "answer": "uvx is an alias for `uv tool run`.",
+  "retrieved": [
+   [
+    "concepts_tools",
+    "Tools > The `uv tool` interface",
+    0.654
+   ],
+   [
+    "concepts_tools",
+    "Tools > Relationship to `uv run`",
+    0.609
+   ],
+   [
+    "concepts_tools",
+    "Tools > Execution vs installation",
+    0.549
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Next steps",
+    0.532
+   ],
+   [
+    "concepts_tools",
+    "Tools > Including additional dependencies",
+    0.531
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Tool executables",
+    0.507
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool environments",
+    0.507
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool versions",
+    0.506
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T07",
+  "system": "improved",
+  "seconds": 2.187,
+  "q": "When installing Ansible as a tool, how do I also install the executables of ansible-core and ansible-lint?",
+  "ref": "uv tool install --with-executables-from ansible-core,ansible-lint ansible",
+  "answer": "To install Ansible along with its executables from `ansible-core` and `ansible-lint`, use the following command:\n\n```console\n$ uv tool install --with-executables-from ansible-core,ansible-lint ansible\n```",
+  "retrieved": [
+   [
+    "concepts_tools",
+    "Tools > Installing executables from additional packages",
+    0.733
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool executables",
+    0.398
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Tool executables",
+    0.381
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Development dependencies > Dependency groups",
+    0.375
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Development dependencies > Nesting groups",
+    0.368
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool executables > Overwriting executables",
+    0.364
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects > Libraries",
+    0.348
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Platform-specific dependencies",
+    0.331
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T08",
+  "system": "improved",
+  "seconds": 0.994,
+  "q": "uv tool install fails because pipx already installed the same executable. Which flag overrides this?",
+  "ref": "--force",
+  "answer": "The `--force` flag can be used to override this behavior.",
+  "retrieved": [
+   [
+    "concepts_tools",
+    "Tools > Tool executables > Overwriting executables",
+    0.776
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Configuring the pip interface",
+    0.676
+   ],
+   [
+    "concepts_tools",
+    "Tools > Relationship to `uv run`",
+    0.669
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool environments",
+    0.661
+   ],
+   [
+    "concepts_tools",
+    "Tools > The `uv tool` interface",
+    0.643
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Using existing Python versions",
+    0.641
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Discovery of Python versions",
+    0.639
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version > Installing Python executables",
+    0.638
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T09",
+  "system": "improved",
+  "seconds": 1.42,
+  "q": "Which command adds the tool executable directory to my PATH?",
+  "ref": "uv tool update-shell",
+  "answer": "The `uv tool update-shell` command can be used to add the executable directory to the `PATH` in common shell configuration files.",
+  "retrieved": [
+   [
+    "concepts_tools",
+    "Tools > Tool executables",
+    0.666
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories > Executable directory",
+    0.626
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Tool executables",
+    0.604
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool executables > Overwriting executables",
+    0.485
+   ],
+   [
+    "concepts_tools",
+    "Tools > The `uv tool` interface",
+    0.454
+   ],
+   [
+    "concepts_tools",
+    "Tools > Installing executables from additional packages",
+    0.447
+   ],
+   [
+    "concepts_tools",
+    "Tools > Execution vs installation",
+    0.432
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources > Path",
+    0.43
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T10",
+  "system": "improved",
+  "seconds": 1.36,
+  "q": "I installed black with uv tool install \"black>=23,<24\". Will uv tool upgrade black move it to version 24?",
+  "ref": "No, upgrades respect the original constraint; reinstall with a new constraint to change it",
+  "answer": "Yes, `uv tool upgrade black` will upgrade Black to the latest version in the specified range (`>=23,<24`).",
+  "retrieved": [
+   [
+    "concepts_tools",
+    "Tools > Upgrading tools",
+    0.699
+   ],
+   [
+    "concepts_tools",
+    "Tools > Upgrading tools",
+    0.599
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool environments",
+    0.488
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool versions",
+    0.487
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool executables > Overwriting executables",
+    0.478
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Cache versioning",
+    0.472
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool versions",
+    0.451
+   ],
+   [
+    "concepts_tools",
+    "Tools > Relationship to `uv run`",
+    0.45
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T11",
+  "system": "improved",
+  "seconds": 1.355,
+  "q": "How do I upgrade every Python version that uv has installed to its latest patch release?",
+  "ref": "uv python upgrade (no version argument)",
+  "answer": "To upgrade every Python version that uv has installed to its latest patch release, run the following command:\n\n```console\n$ uv python upgrade\n```",
+  "retrieved": [
+   [
+    "guides_install-python",
+    "Installing Python > Upgrading Python versions",
+    0.861
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Upgrading Python versions",
+    0.819
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.751
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.734
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Discovery of Python versions",
+    0.719
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Installing a specific version",
+    0.686
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Python versions",
+    0.682
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Using existing Python versions",
+    0.675
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T12",
+  "system": "improved",
+  "seconds": 2.364,
+  "q": "How do I request the free-threaded build of Python 3.13 in uv?",
+  "ref": "3.13t or 3.13+freethreaded",
+  "answer": "To request the free-threaded build of Python 3.13 in uv, you would specify the version with the +freethreaded variant specifier:\n\n```console\n$ uv python install 3.13+freethreaded\n```",
+  "retrieved": [
+   [
+    "concepts_python-versions",
+    "Python versions > Free-threaded Python",
+    0.727
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.613
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Choosing a build backend",
+    0.613
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Managed Python distributions > CPython distributions",
+    0.602
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package",
+    0.595
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Python implementation support",
+    0.593
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Requesting a version",
+    0.587
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Next steps",
+    0.585
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T13",
+  "system": "improved",
+  "seconds": 1.717,
+  "q": "How can I stop uv from downloading Python versions automatically, except when I run uv python install?",
+  "ref": "Set python-downloads to manual",
+  "answer": "You can disable automatic Python downloads except during `uv python install` by setting the `python-downloads` option to `manual`. This allows you to manually specify when Python versions should be downloaded.",
+  "retrieved": [
+   [
+    "concepts_python-versions",
+    "Python versions > Disabling automatic Python downloads",
+    0.909
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Requiring or disabling managed Python versions",
+    0.829
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Automatic Python downloads",
+    0.799
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Discovery of Python versions",
+    0.771
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Using existing Python versions",
+    0.742
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.726
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.725
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Adjusting Python version preferences",
+    0.715
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T14",
+  "system": "improved",
+  "seconds": 1.874,
+  "q": "Which python-preference value makes uv use only Python installations already on the system and never managed ones?",
+  "ref": "only-system",
+  "answer": "The python-preference value that makes uv use only Python installations already on the system and never managed ones is `only-managed`. This can be achieved by using the `--managed-python` flag.",
+  "retrieved": [
+   [
+    "guides_install-python",
+    "Installing Python > Using existing Python versions",
+    0.821
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Managed and system Python installations",
+    0.819
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Requiring or disabling managed Python versions",
+    0.791
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Adjusting Python version preferences",
+    0.78
+   ],
+   [
+    "guides_install-python",
+    "Installing Python",
+    0.777
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Automatic Python downloads",
+    0.766
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.736
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Getting started",
+    0.726
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T15",
+  "system": "improved",
+  "seconds": 2.944,
+  "q": "Will a virtual environment created with uv venv -p 3.10.8 be upgraded automatically to a newer patch version?",
+  "ref": "No, because an explicit patch version was requested",
+  "answer": "No, a virtual environment created with `uv venv -p 3.10.8` will not be transparently upgraded to a newer patch version like 3.10.9. Instead, it will remain at version 3.10.8 unless explicitly updated using the `uv version` command.",
+  "retrieved": [
+   [
+    "concepts_python-versions",
+    "Python versions > Upgrading Python versions",
+    0.692
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning",
+    0.6
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Updating your version",
+    0.557
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Project structure > `.venv`",
+    0.553
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Crate versioning",
+    0.546
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Requesting a version",
+    0.538
+   ],
+   [
+    "concepts_tools",
+    "Tools > Upgrading tools",
+    0.535
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Cache versioning",
+    0.532
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T16",
+  "system": "improved",
+  "seconds": 0.97,
+  "q": "Which project do uv's prebuilt CPython distributions come from?",
+  "ref": "Astral's python-build-standalone",
+  "answer": "uv's prebuilt CPython distributions come from the Astral python-build-standalone project.",
+  "retrieved": [
+   [
+    "concepts_python-versions",
+    "Python versions > Managed Python distributions > CPython distributions",
+    0.691
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Python implementation support",
+    0.651
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend",
+    0.641
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Managed Python distributions",
+    0.632
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package",
+    0.594
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > PyPI",
+    0.573
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects",
+    0.57
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Choosing a build backend",
+    0.563
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T17",
+  "system": "improved",
+  "seconds": 2.928,
+  "q": "What is the difference between --locked and --frozen in uv run?",
+  "ref": "--locked raises an error if the lockfile is out of date; --frozen uses the lockfile without checking whether it is up to date",
+  "answer": "The `--locked` option in uv run ensures that the project is locked and synced before invoking the requested command, ensuring the project environment is always up-to-date. The `--frozen` option allows running a command without checking if the environment is up-to-date, effectively ignoring any changes made to the lockfile since its last update.",
+  "retrieved": [
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Creating the lockfile",
+    0.588
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Automatic lock and sync",
+    0.585
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Upgrading locked package versions",
+    0.58
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Locking dependencies",
+    0.572
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Project structure > `uv.lock`",
+    0.567
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Checking the lockfile",
+    0.554
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache safety",
+    0.528
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Running commands",
+    0.52
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T18",
+  "system": "improved",
+  "seconds": 1.677,
+  "q": "How do I upgrade just one package in uv.lock while keeping all the others locked?",
+  "ref": "uv lock --upgrade-package <package>",
+  "answer": "Use the following command to upgrade a single package to the latest version while retaining the locked versions of all other packages:\n\n```console\n$ uv lock --upgrade-package <package>\n```",
+  "retrieved": [
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Upgrading locked package versions",
+    0.775
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Checking the lockfile",
+    0.672
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Project structure > `uv.lock`",
+    0.641
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Locking dependencies",
+    0.64
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Lockfile versioning",
+    0.635
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Changing dependencies",
+    0.628
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Automatic lock and sync",
+    0.615
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Creating the lockfile",
+    0.61
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T19",
+  "system": "improved",
+  "seconds": 1.806,
+  "q": "If I run uv sync --no-group foo --group foo, is the foo group installed?",
+  "ref": "No, exclusions always take precedence over inclusions",
+  "answer": "Yes, if you run `uv sync --no-group foo --group foo`, the `foo` group will not be installed because the `--no-group foo` flag excludes the `foo` group.",
+  "retrieved": [
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Development dependencies > Default groups",
+    0.602
+   ],
+   [
+    "concepts_projects_workspaces",
+    "Using workspaces > Getting started",
+    0.575
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Syncing optional dependencies",
+    0.563
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Syncing development dependencies",
+    0.563
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Handling of extraneous packages",
+    0.548
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Editable installation",
+    0.499
+   ],
+   [
+    "concepts_tools",
+    "Tools > Relationship to `uv run`",
+    0.491
+   ],
+   [
+    "concepts_tools",
+    "Tools > The `uv tool` interface",
+    0.486
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T20",
+  "system": "improved",
+  "seconds": 1.504,
+  "q": "How do I turn on uv's malware check during sync?",
+  "ref": "Set audit.malware-check = true in uv settings or UV_MALWARE_CHECK=1",
+  "answer": "Set `audit.malware-check = true` in your uv settings or set `UV_MALWARE_CHECK=1` in your environment to enable malware checks during sync.",
+  "retrieved": [
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Malware checks",
+    0.744
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Automatic lock and sync",
+    0.53
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Next steps",
+    0.489
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment",
+    0.489
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Settings",
+    0.485
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Syncing optional dependencies",
+    0.484
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Handling of extraneous packages",
+    0.476
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Editable installation",
+    0.476
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T21",
+  "system": "improved",
+  "seconds": 1.544,
+  "q": "How do I add requests and rich as inline dependencies of example.py?",
+  "ref": "uv add --script example.py requests rich",
+  "answer": "Use the `uv add --script example.py 'requests<3' 'rich'` command to declare the dependencies for the script.",
+  "retrieved": [
+   [
+    "guides_scripts",
+    "Running scripts > Declaring script dependencies",
+    0.729
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Running a script with dependencies",
+    0.542
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Using alternative package indexes",
+    0.533
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Creating a Python script",
+    0.525
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects > Libraries",
+    0.502
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources > URL",
+    0.476
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Development dependencies > Group `requires-python`",
+    0.467
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects > Libraries",
+    0.461
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T22",
+  "system": "improved",
+  "seconds": 1.264,
+  "q": "What file does uv lock --script example.py create?",
+  "ref": "example.py.lock next to the script",
+  "answer": "uv lock --script example.py creates a `.lock` file adjacent to the script (e.g., `example.py.lock`).",
+  "retrieved": [
+   [
+    "guides_scripts",
+    "Running scripts > Locking dependencies",
+    0.795
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Project structure",
+    0.765
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Running commands",
+    0.726
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Creating the lockfile",
+    0.689
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Project structure > `uv.lock`",
+    0.687
+   ],
+   [
+    "guides_scripts",
+    "Running scripts",
+    0.683
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Automatic lock and sync",
+    0.637
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Next steps",
+    0.631
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T23",
+  "system": "improved",
+  "seconds": 2.569,
+  "q": "How do I bump the minor version of my package with uv?",
+  "ref": "uv version --bump minor",
+  "answer": "To bump the minor version of your package with uv, use the `--bump minor` option followed by the current version number. For example:\n\n```console\n$ uv version --bump minor\nhello-world 1.2.3 => 1.3.0\n```",
+  "retrieved": [
+   [
+    "guides_package",
+    "Building and publishing a package > Updating your version",
+    0.664
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Updating your version",
+    0.616
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool versions",
+    0.571
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning",
+    0.55
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Cache versioning",
+    0.55
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Upgrading Python versions",
+    0.543
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Viewing your version",
+    0.537
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Using the uv build backend",
+    0.524
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T24",
+  "system": "improved",
+  "seconds": 1.736,
+  "q": "Can I still publish to PyPI with my username and password using uv publish?",
+  "ref": "No, PyPI no longer supports that; generate a token",
+  "answer": "No, starting from PyPI, usernames and passwords are no longer supported. Instead, you should generate a token and use it with `--token` or `UV_PUBLISH_TOKEN`.",
+  "retrieved": [
+   [
+    "guides_package",
+    "Building and publishing a package > Publishing your package",
+    0.751
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Next steps",
+    0.563
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Publishing your package",
+    0.552
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Preparing your project",
+    0.531
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Building your package",
+    0.484
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Using the uv build backend",
+    0.477
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package",
+    0.474
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > PyPI",
+    0.465
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T25",
+  "system": "improved",
+  "seconds": 2.763,
+  "q": "Which setting tells the uv build backend that my module is named FOO instead of the default name?",
+  "ref": "module-name = \"FOO\" under [tool.uv.build-backend]",
+  "answer": "To tell the uv build backend that your module is named `FOO` instead of the default name, you need to set the `module-name` setting in your `pyproject.toml` file like this:\n\n```toml\n[tool.uv.build-backend]\nmodule-name = \"FOO\"\n```",
+  "retrieved": [
+   [
+    "concepts_build-backend",
+    "The uv build backend > Modules",
+    0.735
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Namespace packages",
+    0.659
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Namespace packages",
+    0.65
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Stub packages",
+    0.64
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Bundled build backend",
+    0.628
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects",
+    0.611
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Configuring the pip interface",
+    0.587
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Using the uv build backend",
+    0.584
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T26",
+  "system": "improved",
+  "seconds": 1.156,
+  "q": "Which has priority in uv: an environment variable, a command line option or a configuration file?",
+  "ref": "Command line, then environment variable, then configuration file",
+  "answer": "An environment variable takes precedence over persistent configuration, and settings provided via the command line take precedence over both.",
+  "retrieved": [
+   [
+    "concepts_configuration-files",
+    "Configuration files",
+    0.671
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Configuration files",
+    0.648
+   ],
+   [
+    "concepts_tools",
+    "Tools > Relationship to `uv run`",
+    0.635
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Configuring the pip interface",
+    0.633
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files",
+    0.625
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Settings",
+    0.617
+   ],
+   [
+    "concepts_tools",
+    "Tools > Execution vs installation",
+    0.601
+   ],
+   [
+    "concepts_tools",
+    "Tools > The `uv tool` interface",
+    0.599
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T27",
+  "system": "improved",
+  "seconds": 3.674,
+  "q": "How do I load variables from a .env file when using uv run?",
+  "ref": "uv run --env-file .env, or set UV_ENV_FILE",
+  "answer": "To load environment variables from a `.env` file when using `uv run`, you can either set the `UV_ENV_FILE` environment variable or use the `--env-file` flag followed by the path to the `.env` file. For example:\n\n```console\n$ echo \"MY_VAR='Hello, world!'\" > .env\n$ uv run --env-file .env -- python -c 'import os; print(os.getenv(\"MY_VAR\"))'\nHello, world!\n```",
+  "retrieved": [
+   [
+    "concepts_configuration-files",
+    "Configuration files > Environment variable files",
+    0.784
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Next steps",
+    0.619
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Using a shebang to create an executable file",
+    0.606
+   ],
+   [
+    "guides_scripts",
+    "Running scripts",
+    0.57
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Running commands",
+    0.548
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Script virtual environments",
+    0.542
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Configuration files",
+    0.54
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > The uv executable",
+    0.536
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T28",
+  "system": "improved",
+  "seconds": 2.58,
+  "q": "How many lockfiles does a uv workspace with five packages have?",
+  "ref": "One, shared by the whole workspace",
+  "answer": "A UV workspace with five packages would typically have two lockfiles:\n\n1. A global lockfile located at the root of the workspace.\n2. One lockfile per workspace member, corresponding to each individual package within the workspace.\n\nEach workspace member's lockfile ensures consistency among the package versions across the entire workspace.",
+  "retrieved": [
+   [
+    "guides_projects",
+    "Working on projects > Project structure > `uv.lock`",
+    0.659
+   ],
+   [
+    "concepts_projects_workspaces",
+    "Using workspaces",
+    0.638
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Locking dependencies",
+    0.605
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Upgrading locked package versions",
+    0.591
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Creating the lockfile",
+    0.59
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Partial installations",
+    0.566
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Checking the lockfile",
+    0.562
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Exporting the lockfile",
+    0.542
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T29",
+  "system": "improved",
+  "seconds": 0.728,
+  "q": "What is the minimum macOS version uv supports?",
+  "ref": "macOS 13 (Ventura)",
+  "answer": "uv supports macOS 13+ (Ventura).",
+  "retrieved": [
+   [
+    "reference_policies_platforms",
+    "Platform support > macOS versions",
+    0.706
+   ],
+   [
+    "reference_policies_platforms",
+    "Platform support",
+    0.591
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > MacPorts",
+    0.534
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Bundled build backend",
+    0.483
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Settings",
+    0.475
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning",
+    0.472
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > Homebrew",
+    0.468
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Installing a Python version",
+    0.465
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T30",
+  "system": "improved",
+  "seconds": 2.294,
+  "q": "In uv's versioning scheme, which part of the version number changes for a breaking release?",
+  "ref": "The minor version",
+  "answer": "In uv's versioning scheme, the binary command-line interface (e.g., `uv`) follows the normal versioning policy, while the Rust interfaces do not follow semantic versioning. The patch version is incremented on every uv release, regardless of changes to the crate.",
+  "retrieved": [
+   [
+    "reference_policies_versioning",
+    "Versioning",
+    0.834
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Lockfile versioning",
+    0.73
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Crate versioning",
+    0.674
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Cache versioning",
+    0.671
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Updating your version",
+    0.619
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache versioning",
+    0.6
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Viewing your version",
+    0.599
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Updating your version",
+    0.591
+   ]
+  ],
+  "source_found": true
+ },
+ {
+  "id": "T31",
+  "system": "improved",
+  "seconds": 2.333,
+  "q": "Which environment variable limits how many downloads uv runs at the same time?",
+  "ref": null,
+  "answer": "The environment variable that limits how many downloads uv runs at the same time is `PYTHON_DOWNLOADS`. This can be configured either through the `python-downloads` option in the persistent configuration file or passed as the `--no-python-downloads` flag to any uv command.",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Cache safety",
+    0.567
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Disabling automatic Python downloads",
+    0.505
+   ],
+   [
+    "concepts_projects_workspaces",
+    "Using workspaces > Getting started",
+    0.488
+   ],
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.483
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories",
+    0.477
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Dependency cache",
+    0.475
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Project virtual environments",
+    0.474
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache directory",
+    0.473
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T32",
+  "system": "improved",
+  "seconds": 0.823,
+  "q": "Who is the CEO of Astral?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > GitHub Releases",
+    0.326
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > WinGet",
+    0.295
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > Docker",
+    0.25
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > Standalone installer",
+    0.155
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Registration in the Windows registry",
+    0.12
+   ],
+   [
+    "concepts_projects_workspaces",
+    "Using workspaces > Workspace sources",
+    0.117
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Managed Python distributions > Pyodide distributions",
+    0.117
+   ],
+   [
+    "guides_install-python",
+    "Installing Python > Getting started",
+    0.116
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T33",
+  "system": "improved",
+  "seconds": 0.79,
+  "q": "How many GitHub stars does the uv repository have?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources",
+    0.518
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > GitHub Releases",
+    0.502
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning",
+    0.488
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend",
+    0.48
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources > Git",
+    0.469
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency fields",
+    0.462
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Project structure",
+    0.452
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources > Disabling sources",
+    0.452
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T34",
+  "system": "improved",
+  "seconds": 0.928,
+  "q": "Which algorithm does uv's dependency resolver use?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.56
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources > Disabling sources",
+    0.531
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.528
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Dependency cache",
+    0.527
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources",
+    0.527
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Virtual dependencies",
+    0.515
+   ],
+   [
+    "concepts_cache",
+    "Caching > Dependency caching",
+    0.514
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Syncing optional dependencies",
+    0.507
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T35",
+  "system": "improved",
+  "seconds": 0.755,
+  "q": "How do I publish a package to conda-forge with uv?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "guides_package",
+    "Building and publishing a package",
+    0.647
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Next steps",
+    0.616
+   ],
+   [
+    "reference_storage",
+    "Storage > Types of data > Tools",
+    0.549
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Preparing your project",
+    0.536
+   ],
+   [
+    "concepts_projects_init",
+    "Creating projects",
+    0.534
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Publishing your package > Uploading attestations with your package",
+    0.521
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Installing your package",
+    0.52
+   ],
+   [
+    "guides_package",
+    "Building and publishing a package > Building your package",
+    0.517
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T36",
+  "system": "improved",
+  "seconds": 2.105,
+  "q": "How do I make uv resolve to the lowest compatible versions of my direct dependencies?",
+  "ref": null,
+  "answer": "To ensure that uv resolves to the lowest compatible versions of your direct dependencies, you should specify each dependency with a version range that includes the minimum required version. This approach helps uv understand the exact compatibility constraints needed for your project setup.",
+  "retrieved": [
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Virtual dependencies",
+    0.665
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Syncing the environment > Syncing optional dependencies",
+    0.665
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources > Disabling sources",
+    0.649
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Settings",
+    0.628
+   ],
+   [
+    "concepts_build-backend",
+    "The uv build backend > Using the uv build backend",
+    0.616
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Adding dependencies",
+    0.616
+   ],
+   [
+    "concepts_tools",
+    "Tools > Tool versions",
+    0.608
+   ],
+   [
+    "concepts_projects_dependencies",
+    "Managing dependencies > Dependency sources",
+    0.606
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T37",
+  "system": "improved",
+  "seconds": 0.801,
+  "q": "How do I configure Renovate to update uv.lock?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "guides_projects",
+    "Working on projects > Project structure > `uv.lock`",
+    0.685
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Automatic lock and sync",
+    0.677
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Upgrading locked package versions",
+    0.674
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Creating the lockfile",
+    0.664
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Lockfile versioning",
+    0.646
+   ],
+   [
+    "concepts_projects_sync",
+    "Locking and syncing > Checking the lockfile",
+    0.639
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Locking dependencies",
+    0.63
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Next steps",
+    0.589
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T38",
+  "system": "improved",
+  "seconds": 0.821,
+  "q": "Which setting changes uv's link mode from hardlink to copy?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "reference_storage",
+    "Storage > Types of data > Configuration files",
+    0.55
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories",
+    0.481
+   ],
+   [
+    "reference_storage",
+    "Storage > Storage directories > Configuration directories",
+    0.475
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files",
+    0.447
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Next steps",
+    0.436
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Next steps",
+    0.422
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files > Settings",
+    0.422
+   ],
+   [
+    "concepts_configuration-files",
+    "Configuration files",
+    0.419
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T39",
+  "system": "improved",
+  "seconds": 0.795,
+  "q": "How many times faster than Poetry is uv in the official benchmarks?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "concepts_cache",
+    "Caching > Cache versioning",
+    0.343
+   ],
+   [
+    "concepts_cache",
+    "Caching > Clearing the cache",
+    0.322
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning",
+    0.317
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache versioning",
+    0.298
+   ],
+   [
+    "concepts_cache",
+    "Caching > Cache safety",
+    0.295
+   ],
+   [
+    "concepts_python-versions",
+    "Python versions > Free-threaded Python",
+    0.286
+   ],
+   [
+    "reference_policies_versioning",
+    "Versioning > Cache versioning",
+    0.279
+   ],
+   [
+    "concepts_tools",
+    "Tools > Execution vs installation",
+    0.279
+   ]
+  ],
+  "source_found": false
+ },
+ {
+  "id": "T40",
+  "system": "improved",
+  "seconds": 0.696,
+  "q": "What is the keyboard shortcut to open the uv graphical interface?",
+  "ref": null,
+  "answer": "I don't know based on the uv documentation I have.",
+  "retrieved": [
+   [
+    "concepts_tools",
+    "Tools > The `uv tool` interface",
+    0.485
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Next steps",
+    0.481
+   ],
+   [
+    "guides_scripts",
+    "Running scripts > Next steps",
+    0.451
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > MacPorts",
+    0.434
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > Homebrew",
+    0.434
+   ],
+   [
+    "reference_policies_platforms",
+    "Platform support > macOS versions",
+    0.418
+   ],
+   [
+    "getting-started_installation",
+    "Installing uv > Installation methods > Scoop",
+    0.416
+   ],
+   [
+    "guides_projects",
+    "Working on projects > Next steps",
+    0.409
+   ]
+  ],
+  "source_found": false
+ }
+]

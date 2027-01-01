@@ -1,0 +1,19 @@
+{
+ "concepts_build-backend": "concepts/build-backend.md",
+ "concepts_cache": "concepts/cache.md",
+ "concepts_configuration-files": "concepts/configuration-files.md",
+ "concepts_projects_dependencies": "concepts/projects/dependencies.md",
+ "concepts_projects_init": "concepts/projects/init.md",
+ "concepts_projects_sync": "concepts/projects/sync.md",
+ "concepts_projects_workspaces": "concepts/projects/workspaces.md",
+ "concepts_python-versions": "concepts/python-versions.md",
+ "concepts_tools": "concepts/tools.md",
+ "getting-started_installation": "getting-started/installation.md",
+ "guides_install-python": "guides/install-python.md",
+ "guides_package": "guides/package.md",
+ "guides_projects": "guides/projects.md",
+ "guides_scripts": "guides/scripts.md",
+ "reference_policies_platforms": "reference/policies/platforms.md",
+ "reference_policies_versioning": "reference/policies/versioning.md",
+ "reference_storage": "reference/storage.md"
+}

@@ -1,0 +1,4 @@
+model,config,correct,wrong,correct_refusals,false_refusals,retrieval_hit
+HuggingFaceTB/SmolLM2-1.7B-Instruct,baseline,1/11,15/16,0/5,0/11,
+HuggingFaceTB/SmolLM2-1.7B-Instruct,"no retrieval, told to refuse",0/11,2/16,5/5,9/11,
+HuggingFaceTB/SmolLM2-1.7B-Instruct,default,9/11,6/16,1/5,0/11,82%

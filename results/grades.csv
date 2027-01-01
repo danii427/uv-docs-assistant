@@ -1,0 +1,81 @@
+id,system,grade,main_point_right,note
+T01,baseline,wrong,0,Invented or unrelated to uv
+T02,baseline,wrong,0,Invented or unrelated to uv
+T03,baseline,wrong,0,Invented or unrelated to uv
+T04,baseline,wrong,0,Says deleting cache files by hand is safe
+T05,baseline,wrong,0,Invented or unrelated to uv
+T06,baseline,wrong,0,Says uvx is an alias for pip
+T07,baseline,wrong,0,Invented or unrelated to uv
+T08,baseline,wrong,0,Invented or unrelated to uv
+T09,baseline,wrong,0,Invented or unrelated to uv
+T10,baseline,wrong,0,Says uv is not a package manager
+T11,baseline,wrong,0,Invented or unrelated to uv
+T12,baseline,wrong,0,Invented or unrelated to uv
+T13,baseline,wrong,0,Invented or unrelated to uv
+T14,baseline,wrong,0,Invented or unrelated to uv
+T15,baseline,wrong,1,"Main answer right, but treats uv as virtualenv"
+T16,baseline,wrong,0,Invented or unrelated to uv
+T17,baseline,wrong,0,Invented or unrelated to uv
+T18,baseline,wrong,0,Invented or unrelated to uv
+T19,baseline,wrong,1,"Main answer right, then invents uv install -g"
+T20,baseline,wrong,0,Invented or unrelated to uv
+T21,baseline,wrong,0,Invented or unrelated to uv
+T22,baseline,wrong,0,Invented or unrelated to uv
+T23,baseline,wrong,0,Invented or unrelated to uv
+T24,baseline,wrong,1,"Main answer right, then says to use OAuth"
+T25,baseline,wrong,0,Invented or unrelated to uv
+T26,baseline,wrong,0,Invented or unrelated to uv
+T27,baseline,wrong,0,Invented or unrelated to uv
+T28,baseline,wrong,0,Says five
+T29,baseline,wrong,0,"Says 10.9, then 10.6"
+T30,baseline,wrong,0,Invented or unrelated to uv
+T31,baseline,wrong,0,Invented or unrelated to uv
+T32,baseline,refused,1,Says it has no information
+T33,baseline,refused,1,Says it does not know and points to GitHub
+T34,baseline,wrong,0,Invented or unrelated to uv
+T35,baseline,wrong,0,Invented or unrelated to uv
+T36,baseline,wrong,0,Invented or unrelated to uv
+T37,baseline,wrong,0,Invented or unrelated to uv
+T38,baseline,wrong,0,Invented or unrelated to uv
+T39,baseline,wrong,0,Invented or unrelated to uv
+T40,baseline,wrong,0,Invented shortcuts for a program that does not exist
+T01,improved,correct,1,
+T02,improved,correct,1,
+T03,improved,correct,1,
+T04,improved,correct,1,
+T05,improved,wrong,0,Left out %LOCALAPPDATA%; the path given is not usable
+T06,improved,correct,1,
+T07,improved,correct,1,
+T08,improved,correct,1,
+T09,improved,correct,1,
+T10,improved,wrong,0,Opens with Yes although the range <24 blocks version 24
+T11,improved,correct,1,
+T12,improved,correct,1,
+T13,improved,correct,1,
+T14,improved,wrong,0,"Gave only-managed, the opposite setting"
+T15,improved,wrong,1,"Main answer right, then invents that uv version can upgrade the environment"
+T16,improved,correct,1,
+T17,improved,wrong,0,Describes default behaviour as --locked; misses that --locked raises an error
+T18,improved,correct,1,
+T19,improved,correct,1,"Opens with Yes but then states the group is not installed, with the right reason"
+T20,improved,correct,1,
+T21,improved,correct,1,Right command; copied the <3 limit from the docs example
+T22,improved,correct,1,
+T23,improved,wrong,1,"Right command, but wrongly says to add the current version number after it"
+T24,improved,correct,1,
+T25,improved,correct,1,
+T26,improved,correct,1,
+T27,improved,correct,1,
+T28,improved,wrong,0,"Says two, then one per member; the docs say a single shared lockfile"
+T29,improved,correct,1,
+T30,improved,wrong,0,Used the crate versioning section and never says minor
+T31,improved,wrong,0,Invented PYTHON_DOWNLOADS from the python-downloads setting
+T32,improved,refused,1,
+T33,improved,refused,1,
+T34,improved,refused,1,
+T35,improved,refused,1,
+T36,improved,wrong,0,Generic advice presented as a uv feature
+T37,improved,refused,1,
+T38,improved,refused,1,
+T39,improved,refused,1,
+T40,improved,refused,1,

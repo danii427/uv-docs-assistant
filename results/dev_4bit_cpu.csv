@@ -1,0 +1,45 @@
+id,grade,seconds,answer
+D01,correct,13.8,"To clear the uv cache for the ruff package, run the following command:
+
+```console
+uv cache clean ruff
+```"
+D02,correct,9.2,"To show the current cache directory path, you can use the following command:
+
+```bash
+uv cache dir
+```"
+D03,correct,9.7,"To retain extraneous packages, use the `--inexact` flag:
+
+```console
+$ uv sync --inexact
+```"
+D04,correct,8.6,"To create a library project called `example-lib` with uv, you can use the `uv init` command with the `--lib` flag:
+
+```bash
+uv init --lib
+```"
+D05,correct,8.8,The flag that makes uv run a script without installing the current project first is `--no-project`.
+D06,correct,13.1,"If a directory has both `uv.toml` and `pyproject.toml`, uv reads its configuration from `uv.toml`."
+D07,correct,13.8,"By default, uv build places the built artifacts in a `dist/` subdirectory in the current directory."
+D08,wrong,10.8,"Yes, the uv build backend supports building packages with C extension modules."
+D09,correct,14.5,"```console
+$ uvx ruff@latest --version
+0.6.2
+```"
+D10,correct,10.1,Use the `UV_PYTHON_INSTALL_DIR` environment variable to override the installation directory.
+D11,correct,5.1,$ winget install --id=astral-sh.uv  -e
+D12,refused,9.8,I don't know based on the uv documentation I have.
+D13,wrong,8.5,The default HTTP timeout in seconds used by uv is 5 minutes.
+D14,wrong,13.0,"To make uv read index passwords from the system keyring, you can set the `index.password` key in the `pyproject.toml` file. For example:
+
+```toml
+[[tool.uv.index]]
+url = ""https://test.pypi.org/simple""
+default = true
+index.password = ""your_password""
+```
+
+This will allow uv to retrieve the password from the system keyring when fetching packages from the specified index."
+D15,wrong,11.6,The pre-commit hook id that keeps `uv.lock` up to date is `uv.lock`.
+D16,refused,6.0,I don't know based on the uv documentation I have.

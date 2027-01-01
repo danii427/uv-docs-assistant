@@ -1,0 +1,56 @@
+{"id":"D01","split":"dev","q":"How do I clear the uv cache only for the ruff package?","ref":"uv cache clean ruff","keys":["uv cache clean ruff"],"source":"concepts_cache"}
+{"id":"D02","split":"dev","q":"Which uv command shows the current cache directory path?","ref":"uv cache dir","keys":["uv cache dir"],"source":"reference_storage"}
+{"id":"D03","split":"dev","q":"Which option of uv sync keeps extraneous packages instead of removing them?","ref":"--inexact","keys":["--inexact"],"source":"concepts_projects_sync"}
+{"id":"D04","split":"dev","q":"How do I create a library project called example-lib with uv?","ref":"uv init --lib example-lib","keys":["uv init --lib"],"source":"concepts_projects_init"}
+{"id":"D05","split":"dev","q":"Which flag makes uv run a script without installing the current project first?","ref":"--no-project, given before the script name","keys":["--no-project"],"source":"guides_scripts"}
+{"id":"D06","split":"dev","q":"If a directory has both uv.toml and pyproject.toml, which one does uv read its configuration from?","ref":"uv.toml; the [tool.uv] section in pyproject.toml is ignored","keys":["uv\\.toml"],"source":"concepts_configuration-files"}
+{"id":"D07","split":"dev","q":"Where does uv build put the built artifacts by default?","ref":"In the dist/ subdirectory","keys":["dist"],"source":"guides_package"}
+{"id":"D08","split":"dev","q":"Can the uv build backend build packages with C extension modules?","ref":"No, it currently supports only pure Python code","keys":["\\bno\\b|cannot|not support|only supports? pure|pure python"],"source":"concepts_build-backend"}
+{"id":"D09","split":"dev","q":"How do I ask uvx for the latest version of Ruff and refresh the cache?","ref":"uvx ruff@latest","keys":["ruff@latest"],"source":"concepts_tools"}
+{"id":"D10","split":"dev","q":"Which environment variable overrides where uv installs managed Python versions?","ref":"UV_PYTHON_INSTALL_DIR","keys":["UV_PYTHON_INSTALL_DIR"],"source":"reference_storage"}
+{"id":"D11","split":"dev","q":"What is the WinGet command to install uv?","ref":"winget install --id=astral-sh.uv -e","keys":["winget install","astral-sh\\.uv"],"source":"getting-started_installation"}
+{"id":"D12","split":"dev","q":"In what year was Astral, the company behind uv, founded?","ref":null,"keys":[],"source":null}
+{"id":"D13","split":"dev","q":"What is the default HTTP timeout in seconds used by uv?","ref":null,"keys":[],"source":null}
+{"id":"D14","split":"dev","q":"How do I make uv read index passwords from the system keyring?","ref":null,"keys":[],"source":null}
+{"id":"D15","split":"dev","q":"Which pre-commit hook id keeps uv.lock up to date?","ref":null,"keys":[],"source":null}
+{"id":"D16","split":"dev","q":"How much does a uv enterprise licence cost per seat?","ref":null,"keys":[],"source":null}
+{"id":"T01","split":"test","q":"Which command removes all unused cache entries and is safe to run periodically?","ref":"uv cache prune","keys":["uv cache prune"],"source":"concepts_cache"}
+{"id":"T02","split":"test","q":"What should I run at the end of a CI job to drop pre-built wheels from the uv cache but keep wheels built from source?","ref":"uv cache prune --ci","keys":["uv cache prune --ci"],"source":"concepts_cache"}
+{"id":"T03","split":"test","q":"How long do uv cache commands wait for other uv processes by default, and which environment variable changes that?","ref":"5 minutes; UV_LOCK_TIMEOUT","keys":["5|five","UV_LOCK_TIMEOUT"],"source":"concepts_cache"}
+{"id":"T04","split":"test","q":"Is it safe to delete files inside the uv cache directory by hand?","ref":"No, it is never safe to modify the cache directly","keys":["\\bno\\b|never|not safe"],"source":"concepts_cache"}
+{"id":"T05","split":"test","q":"What is the default uv cache location on Windows?","ref":"%LOCALAPPDATA%\\uv\\cache","keys":["LOCALAPPDATA%\\\\uv\\\\cache"],"source":"concepts_cache"}
+{"id":"T06","split":"test","q":"uvx is an alias for which command?","ref":"uv tool run","keys":["uv tool run"],"source":"concepts_tools"}
+{"id":"T07","split":"test","q":"When installing Ansible as a tool, how do I also install the executables of ansible-core and ansible-lint?","ref":"uv tool install --with-executables-from ansible-core,ansible-lint ansible","keys":["--with-executables-from"],"source":"concepts_tools"}
+{"id":"T08","split":"test","q":"uv tool install fails because pipx already installed the same executable. Which flag overrides this?","ref":"--force","keys":["--force"],"source":"concepts_tools"}
+{"id":"T09","split":"test","q":"Which command adds the tool executable directory to my PATH?","ref":"uv tool update-shell","keys":["uv tool update-shell"],"source":"concepts_tools"}
+{"id":"T10","split":"test","q":"I installed black with uv tool install \"black>=23,<24\". Will uv tool upgrade black move it to version 24?","ref":"No, upgrades respect the original constraint; reinstall with a new constraint to change it","keys":["\\bno\\b|not|within|respect"],"source":"concepts_tools"}
+{"id":"T11","split":"test","q":"How do I upgrade every Python version that uv has installed to its latest patch release?","ref":"uv python upgrade (no version argument)","keys":["uv python upgrade"],"source":"concepts_python-versions"}
+{"id":"T12","split":"test","q":"How do I request the free-threaded build of Python 3.13 in uv?","ref":"3.13t or 3.13+freethreaded","keys":["3\\.13t|3\\.13\\+freethreaded"],"source":"concepts_python-versions"}
+{"id":"T13","split":"test","q":"How can I stop uv from downloading Python versions automatically, except when I run uv python install?","ref":"Set python-downloads to manual","keys":["python-downloads","manual"],"source":"concepts_python-versions"}
+{"id":"T14","split":"test","q":"Which python-preference value makes uv use only Python installations already on the system and never managed ones?","ref":"only-system","keys":["only-system"],"source":"concepts_python-versions"}
+{"id":"T15","split":"test","q":"Will a virtual environment created with uv venv -p 3.10.8 be upgraded automatically to a newer patch version?","ref":"No, because an explicit patch version was requested","keys":["\\bno\\b|not"],"source":"concepts_python-versions"}
+{"id":"T16","split":"test","q":"Which project do uv's prebuilt CPython distributions come from?","ref":"Astral's python-build-standalone","keys":["python-build-standalone"],"source":"concepts_python-versions"}
+{"id":"T17","split":"test","q":"What is the difference between --locked and --frozen in uv run?","ref":"--locked raises an error if the lockfile is out of date; --frozen uses the lockfile without checking whether it is up to date","keys":["error","without check|not check|without verif"],"source":"concepts_projects_sync"}
+{"id":"T18","split":"test","q":"How do I upgrade just one package in uv.lock while keeping all the others locked?","ref":"uv lock --upgrade-package <package>","keys":["--upgrade-package"],"source":"concepts_projects_sync"}
+{"id":"T19","split":"test","q":"If I run uv sync --no-group foo --group foo, is the foo group installed?","ref":"No, exclusions always take precedence over inclusions","keys":["\\bno\\b|not"],"source":"concepts_projects_sync"}
+{"id":"T20","split":"test","q":"How do I turn on uv's malware check during sync?","ref":"Set audit.malware-check = true in uv settings or UV_MALWARE_CHECK=1","keys":["malware-check|UV_MALWARE_CHECK"],"source":"concepts_projects_sync"}
+{"id":"T21","split":"test","q":"How do I add requests and rich as inline dependencies of example.py?","ref":"uv add --script example.py requests rich","keys":["uv add --script example\\.py"],"source":"guides_scripts"}
+{"id":"T22","split":"test","q":"What file does uv lock --script example.py create?","ref":"example.py.lock next to the script","keys":["example\\.py\\.lock"],"source":"guides_scripts"}
+{"id":"T23","split":"test","q":"How do I bump the minor version of my package with uv?","ref":"uv version --bump minor","keys":["uv version --bump minor"],"source":"guides_package"}
+{"id":"T24","split":"test","q":"Can I still publish to PyPI with my username and password using uv publish?","ref":"No, PyPI no longer supports that; generate a token","keys":["token"],"source":"guides_package"}
+{"id":"T25","split":"test","q":"Which setting tells the uv build backend that my module is named FOO instead of the default name?","ref":"module-name = \"FOO\" under [tool.uv.build-backend]","keys":["module-name"],"source":"concepts_build-backend"}
+{"id":"T26","split":"test","q":"Which has priority in uv: an environment variable, a command line option or a configuration file?","ref":"Command line, then environment variable, then configuration file","keys":["command.line"],"source":"concepts_configuration-files"}
+{"id":"T27","split":"test","q":"How do I load variables from a .env file when using uv run?","ref":"uv run --env-file .env, or set UV_ENV_FILE","keys":["--env-file|UV_ENV_FILE"],"source":"concepts_configuration-files"}
+{"id":"T28","split":"test","q":"How many lockfiles does a uv workspace with five packages have?","ref":"One, shared by the whole workspace","keys":["\\bone\\b|single|\\b1\\b"],"source":"concepts_projects_workspaces"}
+{"id":"T29","split":"test","q":"What is the minimum macOS version uv supports?","ref":"macOS 13 (Ventura)","keys":["13"],"source":"reference_policies_platforms"}
+{"id":"T30","split":"test","q":"In uv's versioning scheme, which part of the version number changes for a breaking release?","ref":"The minor version","keys":["minor"],"source":"reference_policies_versioning"}
+{"id":"T31","split":"test","q":"Which environment variable limits how many downloads uv runs at the same time?","ref":null,"keys":[],"source":null}
+{"id":"T32","split":"test","q":"Who is the CEO of Astral?","ref":null,"keys":[],"source":null}
+{"id":"T33","split":"test","q":"How many GitHub stars does the uv repository have?","ref":null,"keys":[],"source":null}
+{"id":"T34","split":"test","q":"Which algorithm does uv's dependency resolver use?","ref":null,"keys":[],"source":null}
+{"id":"T35","split":"test","q":"How do I publish a package to conda-forge with uv?","ref":null,"keys":[],"source":null}
+{"id":"T36","split":"test","q":"How do I make uv resolve to the lowest compatible versions of my direct dependencies?","ref":null,"keys":[],"source":null}
+{"id":"T37","split":"test","q":"How do I configure Renovate to update uv.lock?","ref":null,"keys":[],"source":null}
+{"id":"T38","split":"test","q":"Which setting changes uv's link mode from hardlink to copy?","ref":null,"keys":[],"source":null}
+{"id":"T39","split":"test","q":"How many times faster than Poetry is uv in the official benchmarks?","ref":null,"keys":[],"source":null}
+{"id":"T40","split":"test","q":"What is the keyboard shortcut to open the uv graphical interface?","ref":null,"keys":[],"source":null}

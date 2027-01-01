@@ -1,0 +1,12 @@
+model,config,correct,wrong,correct_refusals,false_refusals,retrieval_hit
+Qwen/Qwen2.5-1.5B-Instruct,baseline,2/11,14/16,0/5,0/11,
+Qwen/Qwen2.5-1.5B-Instruct,"no retrieval, told to refuse",1/11,2/16,5/5,8/11,
+Qwen/Qwen2.5-1.5B-Instruct,default,10/11,3/16,3/5,0/11,82%
+Qwen/Qwen2.5-1.5B-Instruct,chunk=100,9/11,4/16,3/5,0/11,82%
+Qwen/Qwen2.5-1.5B-Instruct,chunk=400,9/11,3/16,4/5,0/11,73%
+Qwen/Qwen2.5-1.5B-Instruct,k=1,7/11,4/16,4/5,1/11,55%
+Qwen/Qwen2.5-1.5B-Instruct,k=3,8/11,5/16,3/5,0/11,64%
+Qwen/Qwen2.5-1.5B-Instruct,k=8,10/11,2/16,4/5,0/11,91%
+Qwen/Qwen2.5-1.5B-Instruct,prompt=plain,10/11,4/16,2/5,0/11,82%
+Qwen/Qwen2.5-1.5B-Instruct,prompt=quote,7/11,1/16,5/5,3/11,82%
+Qwen/Qwen2.5-1.5B-Instruct,temp=0.7,10/11,2/16,4/5,0/11,82%

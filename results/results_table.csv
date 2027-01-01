@@ -1,0 +1,3 @@
+system,accuracy_%,accuracy_main_point_%,hallucination_%,correct_refusals,false_refusals,avg_seconds
+baseline,0.0,10.0,95.0,2/10,0/30,5.7
+improved,73.3,80.0,25.0,8/10,0/30,1.59

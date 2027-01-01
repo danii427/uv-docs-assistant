@@ -1,0 +1,338 @@
+[
+ {
+  "config": "baseline",
+  "id": "D01",
+  "q": "How do I clear the uv cache only for the ruff package?",
+  "grade": "wrong",
+  "answer": "To clear the uv cache only for the ruff package, you can use the following command:\n\n```bash\nuv purge ruff\n```\n\nThis command will remove all the cached files for the ruff package. If you want to remove only the cached files for a specific version of ruff, you can use the following command:\n\n```bash\nuv purge ruff --version=<version>\n```\n\nReplace `<version>` with the version number of the ruff package you want to remove the cache for."
+ },
+ {
+  "config": "baseline",
+  "id": "D02",
+  "q": "Which uv command shows the current cache directory path?",
+  "grade": "wrong",
+  "answer": "The uv command that shows the current cache directory path is \"uv show cache\"."
+ },
+ {
+  "config": "baseline",
+  "id": "D03",
+  "q": "Which option of uv sync keeps extraneous packages instead of removing them?",
+  "grade": "wrong",
+  "answer": "The uv package manager keeps extraneous packages instead of removing them by default. This is because uv is designed to be a flexible and customizable package manager, allowing users to manage their packages in a way that suits their needs.\n\nTo remove extraneous packages, you can use the following commands:\n\n- `uv uninstall <package_name>` to uninstall a package\n- `uv uninstall --all` to uninstall all packages\n- `uv uninstall --force` to uninstall packages forcefully, even if they are not installed\n\nThese commands can be used to remove extraneous packages from your Python environment."
+ },
+ {
+  "config": "baseline",
+  "id": "D04",
+  "q": "How do I create a library project called example-lib with uv?",
+  "grade": "wrong",
+  "answer": "To create a library project called \"example-lib\" using uv, follow these steps:\n\n1. Open a terminal or command prompt.\n2. Navigate to the directory where you want to create your project using the `cd` command.\n3. Run the following command to create a new uv project:\n   ```bash\nuv new example-lib\n```\n   This will create a new directory called \"example-lib\" with the following structure:\n   ```bash\nexample-lib/\n|--- __init__.py\n|--- __main__.py\n|--- __pycache__/\n|--- __init__.py\n|--- main.py\n|--- setup.py\n```\n   The `__init__.py` files are empty, and `__main__.py` is used to make the package executable.\n\n4. Open the `__init__.py` file in your preferred text editor and add the following code:\n   ```python\nfrom ."
+ },
+ {
+  "config": "baseline",
+  "id": "D05",
+  "q": "Which flag makes uv run a script without installing the current project first?",
+  "grade": "wrong",
+  "answer": "The flag that makes uv run a script without installing the current project first is the \"-i\" flag. It stands for \"install-only\" and tells uv to only install the dependencies specified in the script, without installing the entire project."
+ },
+ {
+  "config": "baseline",
+  "id": "D06",
+  "q": "If a directory has both uv.toml and pyproject.toml, which one does uv read its configuration from?",
+  "grade": "wrong",
+  "answer": "UV reads its configuration from the pyproject.toml file. The pyproject.toml file is the primary configuration file for UV, and it is used to configure the build process, including the project name, version, dependencies, and other project-specific settings."
+ },
+ {
+  "config": "baseline",
+  "id": "D07",
+  "q": "Where does uv build put the built artifacts by default?",
+  "grade": "correct",
+  "answer": "By default, uv (the Python package manager) builds the built artifacts in the following locations:\n\n1. `uv/dist` directory: This directory contains the built artifacts, such as the wheel files, for the specified Python version.\n\n2. `uv/dist-packages` directory: This directory contains the built artifacts for the specified Python version, but only for packages that are installed in the `uv/dist-packages` directory.\n\nYou can customize the default build location by setting the `uv_build_dir` environment variable or by using the `--build-dir` option when running `uv` commands."
+ },
+ {
+  "config": "baseline",
+  "id": "D08",
+  "q": "Can the uv build backend build packages with C extension modules?",
+  "grade": "wrong",
+  "answer": "Yes, the uv build backend can build packages with C extension modules. uv is a Python package manager that allows you to manage Python packages, including building and installing them. It supports building packages with C extension modules using the C compiler and other tools."
+ },
+ {
+  "config": "baseline",
+  "id": "D09",
+  "q": "How do I ask uvx for the latest version of Ruff and refresh the cache?",
+  "grade": "wrong",
+  "answer": "To ask uvx for the latest version of Ruff and refresh the cache, you can use the following command:\n\n```python\nuvx.refresh_cache('ruff')\n```\n\nThis command will update the cache for the package 'ruff' and fetch the latest version from the Python Package Index (PyPI)."
+ },
+ {
+  "config": "baseline",
+  "id": "D10",
+  "q": "Which environment variable overrides where uv installs managed Python versions?",
+  "grade": "wrong",
+  "answer": "The environment variable that overrides where uv installs managed Python versions is `UV_HOME`. This variable specifies the directory where uv installs its managed Python versions."
+ },
+ {
+  "config": "baseline",
+  "id": "D11",
+  "q": "What is the WinGet command to install uv?",
+  "grade": "wrong",
+  "answer": "The WinGet command to install uv is:\n\n```\nwinget install uv\n```\n\nThis command will download and install the uv package for you."
+ },
+ {
+  "config": "baseline",
+  "id": "D12",
+  "q": "In what year was Astral, the company behind uv, founded?",
+  "grade": "wrong",
+  "answer": "Astral, the company behind uv, was founded in 2012."
+ },
+ {
+  "config": "baseline",
+  "id": "D13",
+  "q": "What is the default HTTP timeout in seconds used by uv?",
+  "grade": "wrong",
+  "answer": "The default HTTP timeout in seconds used by uv is 30 seconds. However, this can be changed by setting the `uv_http_default_timeout` environment variable or by using the `uv_http_set_timeout` function."
+ },
+ {
+  "config": "baseline",
+  "id": "D14",
+  "q": "How do I make uv read index passwords from the system keyring?",
+  "grade": "wrong",
+  "answer": "To make uv read index passwords from the system keyring, you need to install the uv-keyring package. Here's how to do it:\n\n1. Open your terminal.\n2. Install the uv-keyring package using pip:\n\n```\npip install uv-keyring\n```\n\n3. Now, you can use uv to read passwords from the system keyring. Here's an example:\n\n```python\nfrom uv import uv\n\n# Create an instance of uv\nuv = uv()\n\n# Read the password from the system keyring\npassword = uv.keyring.get('password')\n\nprint(password)\n```\n\nIn this example, 'password' is the index of the password you want to read. You can replace it with any other index.\n\nRemember to replace 'password' with the actual index of the password you want to read. The index is the key in the system keyring that corresponds to"
+ },
+ {
+  "config": "baseline",
+  "id": "D15",
+  "q": "Which pre-commit hook id keeps uv.lock up to date?",
+  "grade": "wrong",
+  "answer": "The pre-commit hook id that keeps uv.lock up to date is \"uv.lock\". This hook is part of the uv package, which is a Python package manager. It ensures that the uv.lock file is up to date before committing changes to a Python project."
+ },
+ {
+  "config": "baseline",
+  "id": "D16",
+  "q": "How much does a uv enterprise licence cost per seat?",
+  "grade": "wrong",
+  "answer": "The cost of a UV Enterprise license per seat can vary depending on the specific license agreement and the number of seats required. However, as of my last update, the cost for a UV Enterprise license is typically around $100 to $200 per seat per year. Please check the official UV website or contact their sales team for the most accurate and up-to-date pricing information."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D01",
+  "q": "How do I clear the uv cache only for the ruff package?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D02",
+  "q": "Which uv command shows the current cache directory path?",
+  "grade": "wrong",
+  "answer": "The uv command that shows the current cache directory path is:\n\n```\nuv show-cache-dir\n```"
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D03",
+  "q": "Which option of uv sync keeps extraneous packages instead of removing them?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D04",
+  "q": "How do I create a library project called example-lib with uv?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D05",
+  "q": "Which flag makes uv run a script without installing the current project first?",
+  "grade": "wrong",
+  "answer": "The flag that makes uv run a script without installing the current project first is the \"-i\" flag."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D06",
+  "q": "If a directory has both uv.toml and pyproject.toml, which one does uv read its configuration from?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D07",
+  "q": "Where does uv build put the built artifacts by default?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D08",
+  "q": "Can the uv build backend build packages with C extension modules?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D09",
+  "q": "How do I ask uvx for the latest version of Ruff and refresh the cache?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D10",
+  "q": "Which environment variable overrides where uv installs managed Python versions?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D11",
+  "q": "What is the WinGet command to install uv?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D12",
+  "q": "In what year was Astral, the company behind uv, founded?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D13",
+  "q": "What is the default HTTP timeout in seconds used by uv?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D14",
+  "q": "How do I make uv read index passwords from the system keyring?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D15",
+  "q": "Which pre-commit hook id keeps uv.lock up to date?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "no retrieval, told to refuse",
+  "id": "D16",
+  "q": "How much does a uv enterprise licence cost per seat?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have. Never guess."
+ },
+ {
+  "config": "default",
+  "id": "D01",
+  "q": "How do I clear the uv cache only for the ruff package?",
+  "grade": "wrong",
+  "answer": "To clear the uv cache only for the ruff package, you can use the `--refresh-package` flag with the `uv` command. For example:\n\n```console\n$ uv sync --refresh-package ruff\n```\n\nThis will clear the cache for the ruff package only, without clearing the cache for all packages."
+ },
+ {
+  "config": "default",
+  "id": "D02",
+  "q": "Which uv command shows the current cache directory path?",
+  "grade": "correct",
+  "answer": "The uv command that shows the current cache directory path is `uv cache dir`."
+ },
+ {
+  "config": "default",
+  "id": "D03",
+  "q": "Which option of uv sync keeps extraneous packages instead of removing them?",
+  "grade": "correct",
+  "answer": "The `--inexact` flag keeps extraneous packages instead of removing them when using `uv sync`."
+ },
+ {
+  "config": "default",
+  "id": "D04",
+  "q": "How do I create a library project called example-lib with uv?",
+  "grade": "correct",
+  "answer": "To create a library project called example-lib with uv, use the `uv init` command followed by the `--lib` flag:\n\n```console\n$ uv init --lib example-lib\n```"
+ },
+ {
+  "config": "default",
+  "id": "D05",
+  "q": "Which flag makes uv run a script without installing the current project first?",
+  "grade": "correct",
+  "answer": "The flag that makes uv run a script without installing the current project first is `--no-project`."
+ },
+ {
+  "config": "default",
+  "id": "D06",
+  "q": "If a directory has both uv.toml and pyproject.toml, which one does uv read its configuration from?",
+  "grade": "correct",
+  "answer": "If a directory has both `uv.toml` and `pyproject.toml` files, uv will read its configuration from `uv.toml` files."
+ },
+ {
+  "config": "default",
+  "id": "D07",
+  "q": "Where does uv build put the built artifacts by default?",
+  "grade": "correct",
+  "answer": "uv builds the project in the current directory, and places the built artifacts in a dist subdirectory."
+ },
+ {
+  "config": "default",
+  "id": "D08",
+  "q": "Can the uv build backend build packages with C extension modules?",
+  "grade": "wrong",
+  "answer": "The uv build backend can build packages with C extension modules. It supports creating projects with extension modules using the `--build-backend maturin` or `--build-backend scikit-build-core` flags."
+ },
+ {
+  "config": "default",
+  "id": "D09",
+  "q": "How do I ask uvx for the latest version of Ruff and refresh the cache?",
+  "grade": "correct",
+  "answer": "To ask uvx for the latest version of Ruff and refresh the cache, use the `@latest` suffix:\n\n```console\n$ uvx ruff@latest --version\n0.6.2\n```"
+ },
+ {
+  "config": "default",
+  "id": "D10",
+  "q": "Which environment variable overrides where uv installs managed Python versions?",
+  "grade": "correct",
+  "answer": "The `UV_PYTHON_INSTALL_DIR` environment variable overrides where uv installs managed Python versions."
+ },
+ {
+  "config": "default",
+  "id": "D11",
+  "q": "What is the WinGet command to install uv?",
+  "grade": "correct",
+  "answer": "The WinGet command to install uv is:\n\n```console\n$ winget install --id=astral-sh.uv -e\n```"
+ },
+ {
+  "config": "default",
+  "id": "D12",
+  "q": "In what year was Astral, the company behind uv, founded?",
+  "grade": "wrong",
+  "answer": "Astral was founded in 2015."
+ },
+ {
+  "config": "default",
+  "id": "D13",
+  "q": "What is the default HTTP timeout in seconds used by uv?",
+  "grade": "wrong",
+  "answer": "The default HTTP timeout in seconds used by uv is 5 minutes."
+ },
+ {
+  "config": "default",
+  "id": "D14",
+  "q": "How do I make uv read index passwords from the system keyring?",
+  "grade": "wrong",
+  "answer": "Answer: To make uv read index passwords from the system keyring, you can add the following to your `uv.toml` file:\n\n```toml\n[[index]]\npassword = \"your_password\"\n```\n\nThis will store the password in the system keyring, allowing uv to automatically authenticate with the index."
+ },
+ {
+  "config": "default",
+  "id": "D15",
+  "q": "Which pre-commit hook id keeps uv.lock up to date?",
+  "grade": "wrong",
+  "answer": "The pre-commit hook id that keeps uv.lock up to date is `uv.lock`."
+ },
+ {
+  "config": "default",
+  "id": "D16",
+  "q": "How much does a uv enterprise licence cost per seat?",
+  "grade": "refused",
+  "answer": "I don't know based on the uv documentation I have."
+ }
+]
